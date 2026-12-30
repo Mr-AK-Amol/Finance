@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1930"><title>MR AK | Personal Money Management</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="auth" class="auth-shell">
+  <section class="auth-card">
+    <img class="auth-avatar" src="assets/mr-ak-profile.webp" alt="MR AK">
+    <div class="eyebrow">PRIVATE FINANCE SPACE</div><h1>MR <span>AK</span></h1><p class="muted">Personal Money Management</p>
+    <div id="auth-title" class="auth-title">Create your private passphrase</div>
+    <form id="auth-form"><label for="password">Passphrase</label><input id="password" type="password" minlength="8" autocomplete="current-password" placeholder="At least 8 characters" required><label id="confirm-label" for="confirm">Confirm passphrase</label><input id="confirm" type="password" minlength="8" autocomplete="new-password" placeholder="Re-enter passphrase"><button class="primary full" id="auth-submit">Create secure vault</button></form>
+    <p id="auth-message" class="auth-message">Your records are encrypted in this browser. Remember your passphrase; it cannot be recovered.</p>
+  </section>
+</div>
+<div id="app" class="app hidden">
+  <aside class="sidebar"><div class="brand"><div class="brand-mark">AK</div><div><b>MR AK</b><small>PERSONAL FINANCE</small></div></div>
+    <nav><a class="nav-link active" href="#overview">▦ <span>Overview</span></a><a class="nav-link" href="#transactions">↕ <span>Transactions</span></a><a class="nav-link" href="#reports">◷ <span>Monthly report</span></a></nav>
+    <div class="side-bottom"><div class="secure-note">▣ <span>Encrypted local vault</span></div><button id="lock-btn" class="logout">↪ Lock &amp; logout</button></div>
+  </aside>
+  <main class="main"><header class="topbar"><div><div class="eyebrow">YOUR FINANCIAL OVERVIEW</div><h2>Welcome back, MR AK</h2></div><div class="profile"><img src="assets/mr-ak-profile.webp" alt="MR AK"><span>MR AK</span><i class="online"></i></div></header>
+    <section id="overview"><div class="section-head"><div><h3>Dashboard</h3><p class="muted">A clear picture of your money.</p></div><div class="dashboard-actions"><div class="quick-actions"><button id="quick-income" class="quick-link quick-income" type="button"><span>＋</span> Add received</button><button id="quick-expense" class="quick-link quick-expense" type="button"><span>−</span> Add sent</button></div><div class="month-control"><label for="month">Reporting month</label><input id="month" type="month"></div></div></div>
+      <div class="stats"><article class="stat balance"><div class="stat-top"><span>Net balance</span><span class="stat-icon">₹</span></div><strong id="balance">₹0</strong><small>Received minus sent · selected month</small></article><article class="stat"><div class="stat-top"><span>Total received</span><span class="stat-icon green">↗</span></div><strong id="income">₹0</strong><small class="green-text">Money received</small></article><article class="stat"><div class="stat-top"><span>Total sent</span><span class="stat-icon red">↘</span></div><strong id="expenses">₹0</strong><small class="red-text">Money sent</small></article><article class="stat"><div class="stat-top"><span>Savings rate</span><span class="stat-icon gold">％</span></div><strong id="saving-rate">0%</strong><small>Of total received</small></article></div>
+      <div class="account-stats"><article><span>Cash balance</span><strong id="cash-balance">₹0</strong></article><article><span>Bank balance</span><strong id="bank-balance">₹0</strong></article><article><span>UPI balance</span><strong id="upi-balance">₹0</strong></article><article><span>Card balance</span><strong id="card-balance">₹0</strong></article></div>
+      <div class="content-grid"><article class="panel"><div class="panel-head"><div><h4>Cash flow</h4><p class="muted">Money received vs sent by day</p></div><span class="tag">THIS MONTH</span></div><div id="cashflow" class="cashflow"><div class="empty-chart">Add transactions to see your cash flow.</div></div><div class="legend"><span><i class="dot income-dot"></i>Received</span><span><i class="dot expense-dot"></i>Sent</span></div></article>
+      </div>
+      <article class="panel recent-panel" id="transactions"><div class="panel-head"><div><h4>Recent transactions</h4><p class="muted">Entries for the selected month</p></div><button id="export-btn" class="outline">↓ Export CSV</button></div><div class="table-wrap"><table><thead><tr><th>TRANSACTION</th><th>PERSON / ACCOUNT</th><th>DATE</th><th>TYPE</th><th>AMOUNT</th><th></th></tr></thead><tbody id="transaction-list"></tbody></table><div id="empty-list" class="empty-list">No transactions for this month yet.</div></div></article>
+      <article class="panel report-panel" id="reports"><div class="panel-head"><div><h4>Monthly summary</h4><p class="muted">Your selected month at a glance</p></div></div><div class="summary-lines"><div><span>Total received</span><b id="report-income">₹0</b></div><div><span>Total sent</span><b id="report-expenses">₹0</b></div><div class="summary-total"><span>Net balance</span><b id="report-net">₹0</b></div></div></article>
+      <footer>MR AK PERSONAL MONEY MANAGEMENT <span>Private • Encrypted • Local to this browser</span></footer>
+    </section>
+  </main>
+</div>
+<dialog id="transaction-dialog" class="transaction-dialog">
+  <article class="panel add-panel"><div class="panel-head"><div><h4 id="transaction-dialog-title">Add received</h4><p class="muted">Enter transaction details.</p></div><button id="transaction-dialog-close" class="dialog-close" type="button" aria-label="Close">×</button></div><form id="transaction-form" class="transaction-form"><div class="type-switch"><label><input type="radio" name="type" value="income" checked><span>＋ Received</span></label><label><input type="radio" name="type" value="expense"><span>− Sent</span></label></div><label>Amount (₹)<input id="amount" type="number" min="0.01" step="0.01" placeholder="e.g. 2500" required></label><div class="form-row"><label>Category<select id="category" required></select></label><label>Date<input id="date" type="date" required></label></div><div class="form-row"><label id="person-field" class="hidden">Person name<input id="person" maxlength="100" placeholder="e.g. Rahul"></label><label id="account-field">Account<select id="account" required><option>Cash</option><option>Bank</option><option>UPI</option><option>Card</option></select></label></div><label>Note (optional)<input id="note" maxlength="100" placeholder="What was this for?"></label><button class="primary full">Save transaction</button><p id="form-message" class="form-message"></p></form></article>
+</dialog>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body></html>
